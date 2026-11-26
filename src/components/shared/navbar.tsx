@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { navLinks } from "@/data/nav-links";
+import { ThemeToggle } from "./theme-toggle";
 
 
 export function Navbar() {
@@ -28,6 +29,7 @@ export function Navbar() {
           ))}
         </div>
 
+        <ThemeToggle />
 
       </nav>
     </header>
