@@ -23,9 +23,6 @@ export function Hero() {
             I build responsive, accessible frontends with React, Next.js and
             TypeScript, and back them with Node.js, Express and MongoDB.
           </p>
-          <p className="mt-4 text-sm text-muted-foreground">
-            Based in Sindhuli, Nepal. Looking for full-time developer work.
-          </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href="#projects" className={buttonVariants()}>
               View projects
