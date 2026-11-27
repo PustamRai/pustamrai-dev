@@ -17,7 +17,7 @@ export function Hero() {
             Pustam Rai
           </h1>
           <p className="mt-3 text-lg text-muted-foreground sm:text-xl">
-            Frontend-focused Full Stack Developer
+            Full Stack Software Developer
           </p>
           <p className="mt-6 text-base leading-7 text-foreground/80 sm:text-lg sm:leading-8">
             I build responsive, accessible frontends with React, Next.js and
