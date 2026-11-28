@@ -49,74 +49,73 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: #faf9f6;
+  --foreground: oklch(0.577 0.245 27.325)
+  --card: #f0eee9;
+  --card-foreground: #34332f;
+  --popover: #faf9f6;
+  --popover-foreground: #34332f;
+  --primary: #191817;
+  --primary-foreground: #faf9f6;
+  --secondary: #f0eee9;
+  --secondary-foreground: #34332f;
+  --muted: #f0eee9;
+  --muted-foreground: #77736a;
+  --accent: #f0eee9;
+  --accent-foreground: #191817;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: #e6e2da;
+  --input: #e6e2da;
+  --ring: #77736a;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: #f0eee9;
+  --sidebar-foreground: #34332f;
+  --sidebar-primary: #191817;
+  --sidebar-primary-foreground: #faf9f6;
+  --sidebar-accent: #f0eee9;
+  --sidebar-accent-foreground: #191817;
+  --sidebar-border: #e6e2da;
+  --sidebar-ring: #77736a;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #191817;
+  --foreground: #e8e5de;
+  --card: #242320;
+  --card-foreground: #e8e5de;
+  --popover: #191817;
+  --popover-foreground: #e8e5de;
+  --primary: #faf9f6;
+  --primary-foreground: #191817;
+  --secondary: #242320;
+  --secondary-foreground: #e8e5de;
+  --muted: #242320;
+  --muted-foreground: #a8a399;
+  --accent: #242320;
+  --accent-foreground: #faf9f6;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --border: #34332f;
+  --input: #34332f;
+  --ring: #a8a399;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar: #242320;
+  --sidebar-foreground: #e8e5de;
+  --sidebar-primary: #faf9f6;
+  --sidebar-primary-foreground: #191817;
+  --sidebar-accent: #242320;
+  --sidebar-accent-foreground: #faf9f6;
+  --sidebar-border: #34332f;
+  --sidebar-ring: #a8a399;
 }
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -126,5 +125,24 @@
   }
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
   }
+  @media (prefers-reduced-motion: reduce) {
+     html {
+       scroll-behavior: auto;
+     }
+   }
+   body::after {
+       content: "";
+       position: fixed;
+       inset: 0;
+       z-index: 100;
+       pointer-events: none;
+       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+       opacity: 0.15;
+       mix-blend-mode: overlay;
+     }
+     .dark body::after {
+       opacity: 0.25;
+     }
 }
