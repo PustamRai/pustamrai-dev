@@ -14,16 +14,18 @@ export function ThemeToggle() {
 
   return (
     <Tooltip>
-      <TooltipTrigger>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Toggle color theme"
-          onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-        >
-          <Sun className="hidden dark:block" />
-          <Moon className="block dark:hidden" />
-        </Button>
+      <TooltipTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Toggle color theme"
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+          />
+        }
+      >
+        <Sun className="hidden dark:block" />
+        <Moon className="block dark:hidden" />
       </TooltipTrigger>
       <TooltipContent>Toggle theme</TooltipContent>
     </Tooltip>
