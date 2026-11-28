@@ -1,9 +1,9 @@
-import { FaLinkedin, FaSquareGithub } from "react-icons/fa6";
+import { FiGithub, FiLinkedin } from "react-icons/fi";
 import { socialLinks } from "@/data/social-links";
 
 const icons = {
-  github: FaSquareGithub,
-  linkedin: FaLinkedin,
+  github: FiGithub,
+  linkedin: FiLinkedin
 };
 
 export function SocialLinks({ className = "" }: { className?: string }) {
