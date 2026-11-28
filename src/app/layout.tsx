@@ -5,6 +5,7 @@ import { Navbar } from "@/components/shared/navbar";
 import { Footer } from "@/components/shared/footer";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { MouseGlow } from "@/components/shared/mouse-glow";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,10 +31,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
-          <MouseGlow />
-          <Navbar />
+          <TooltipProvider>
+            <MouseGlow />
+            <Navbar />
             {children}
-          <Footer />
+            <Footer />
+          </TooltipProvider>
         </ThemeProvider>
       </body>
     </html>

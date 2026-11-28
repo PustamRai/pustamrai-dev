@@ -1,5 +1,10 @@
 import { FiGithub, FiLinkedin } from "react-icons/fi";
 import { socialLinks } from "@/data/social-links";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 const icons = {
   github: FiGithub,
@@ -12,16 +17,22 @@ export function SocialLinks({ className = "" }: { className?: string }) {
       {socialLinks.map((link) => {
         const Icon = icons[link.icon];
         return (
-          <a
-            key={link.label}
-            href={link.href}
-            aria-label={link.label}
-            target="_blank"
-            rel="noreferrer"
-            className="text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <Icon className="size-5" />
-          </a>
+          <Tooltip key={link.label}>
+            <TooltipTrigger
+              render={
+                <a
+                  href={link.href}
+                  aria-label={link.label}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                />
+              }
+            >
+              <Icon className="size-5" />
+            </TooltipTrigger>
+            <TooltipContent>{link.label}</TooltipContent>
+          </Tooltip>
         );
       })}
     </div>
