@@ -50,7 +50,7 @@
 
 :root {
   --background: #faf9f6;
-  --foreground: oklch(0.577 0.245 27.325)
+  --foreground: #34332f;
   --card: #f0eee9;
   --card-foreground: #34332f;
   --popover: #faf9f6;

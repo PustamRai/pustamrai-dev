@@ -57,7 +57,7 @@ export function MouseGlow() {
     <div
       ref={ref}
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-[90] transition-opacity duration-300"
+      className="pointer-events-none fixed inset-0 z-90 transition-opacity duration-300"
       style={{ opacity: 0 }}
     />
   );
