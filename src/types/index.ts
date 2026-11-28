@@ -8,3 +8,10 @@ export type SocialLinks = {
   href: string
   icon: "github" | "linkedin"
 }
+
+export type Project = {
+  slug: string
+  title: string
+  summary: string
+  stack: string[]
+}
