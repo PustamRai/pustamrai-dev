@@ -22,11 +22,6 @@ export function About() {
             take an idea from interface to API and data model without handing it
             off, which keeps the whole experience coherent.
           </p>
-          <p>
-            I&apos;m looking for a full-time developer role where I can keep
-            doing that kind of end-to-end work, with most of my time on the
-            frontend.
-          </p>
         </div>
       </div>
     </section>
