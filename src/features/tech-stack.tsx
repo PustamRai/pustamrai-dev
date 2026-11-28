@@ -4,14 +4,14 @@ export function TechStack() {
   return (
     <section
       id="skills"
-      className="mx-auto max-w-[1200px] px-5 py-16 text-center sm:px-8 sm:py-24"
+      className="mx-auto max-w-300 px-5 py-16 text-center sm:px-8 sm:py-24"
     >
       <div className="flex flex-col items-center gap-8">
         <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
           Tech stack
         </h2>
 
-        <div className="mx-auto grid w-full max-w-[720px] gap-8 sm:grid-cols-2">
+        <div className="mx-auto grid w-full max-w-180 gap-8 sm:grid-cols-2">
           {skills.map((group) => (
             <div key={group.category}>
               <h3 className="text-sm font-medium text-foreground">

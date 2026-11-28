@@ -5,14 +5,14 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="mx-auto max-w-[1200px] px-5 py-16 text-center sm:px-8 sm:py-24"
+      className="mx-auto max-w-300 px-5 py-16 text-center sm:px-8 sm:py-24"
     >
       <div className="flex flex-col items-center gap-8">
         <div className="grid size-24 shrink-0 place-items-center rounded-full bg-card text-2xl font-semibold text-foreground ring-8 ring-accent/60 sm:size-32 sm:text-3xl">
           PR
         </div>
 
-        <div className="mx-auto max-w-[720px]">
+        <div className="mx-auto max-w-180">
           <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
             Pustam Rai
           </h1>

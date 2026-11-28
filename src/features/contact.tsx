@@ -4,14 +4,14 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="mx-auto max-w-[1200px] px-5 py-16 text-center sm:px-8 sm:py-24"
+      className="mx-auto max-w-300 px-5 py-16 text-center sm:px-8 sm:py-24"
     >
       <div className="flex flex-col items-center gap-4">
         <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
           Contact
         </h2>
 
-        <div className="mx-auto max-w-[720px]">
+        <div className="mx-auto max-w-180">
           <p className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             Looking for a full-time developer role.
           </p>

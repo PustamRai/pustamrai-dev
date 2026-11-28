@@ -3,14 +3,14 @@ export function About() {
   return (
     <section
       id="about"
-      className="mx-auto max-w-[1200px] px-5 py-16 text-center sm:px-8 sm:py-24"
+      className="mx-auto max-w-300 px-5 py-16 text-center sm:px-8 sm:py-24"
     >
       <div className="flex flex-col items-center gap-6">
         <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
           About
         </h2>
 
-        <div className="mx-auto max-w-[720px] space-y-5 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+        <div className="mx-auto max-w-180 space-y-5 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
           <p className="text-foreground">
             I&apos;m Pustam, a frontend-focused full stack developer based in
             Sindhuli, Nepal. I care most about the interface people actually
