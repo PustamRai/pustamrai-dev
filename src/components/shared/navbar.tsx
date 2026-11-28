@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { navLinks } from "@/data/nav-links";
 import { ThemeToggle } from "./theme-toggle";
+import { MobileMenu } from "./mobile-menu";
 
 
 export function Navbar() {
@@ -29,8 +30,11 @@ export function Navbar() {
           ))}
         </div>
 
-        <ThemeToggle />
 
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+          <MobileMenu />
+        </div>
       </nav>
     </header>
   );
