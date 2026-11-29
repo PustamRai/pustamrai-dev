@@ -6,7 +6,7 @@ export type SkillGroup = {
 export type SocialLinks = {
   label: string
   href: string
-  icon: "github" | "linkedin"
+  icon: "github" | "linkedin" | "x"
 }
 
 export type Project = {

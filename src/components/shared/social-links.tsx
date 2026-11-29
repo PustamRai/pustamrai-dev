@@ -1,4 +1,5 @@
 import { FiGithub, FiLinkedin } from "react-icons/fi";
+import { FaXTwitter } from "react-icons/fa6";
 import { socialLinks } from "@/data/social-links";
 import {
   Tooltip,
@@ -8,7 +9,8 @@ import {
 
 const icons = {
   github: FiGithub,
-  linkedin: FiLinkedin
+  linkedin: FiLinkedin,
+  x: FaXTwitter
 };
 
 export function SocialLinks({ className = "" }: { className?: string }) {

@@ -7,4 +7,9 @@ export const socialLinks: SocialLinks[] = [
     href: "https://www.linkedin.com/in/pustamrai",
     icon: "linkedin",
   },
+  {
+    label: "X",
+    href: "https://x.com/RaiPustam",
+    icon: "x",
+  },
 ];
