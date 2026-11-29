@@ -1,10 +1,10 @@
 import { SocialLinks } from "@/types";
 
 export const socialLinks: SocialLinks[] = [
-  { label: "GitHub", href: "https://github.com/your-username", icon: "github" },
+  { label: "GitHub", href: "https://github.com/PustamRai", icon: "github" },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/your-profile",
+    href: "https://www.linkedin.com/in/pustamrai",
     icon: "linkedin",
   },
 ];
