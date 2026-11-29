@@ -14,7 +14,7 @@ export function FeaturedProjects() {
 
         <div className="mx-auto grid w-full max-w-225 gap-6 sm:grid-cols-2">
           {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+            <ProjectCard key={project.title} project={project} />
           ))}
         </div>
       </div>

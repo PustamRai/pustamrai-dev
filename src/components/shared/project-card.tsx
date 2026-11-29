@@ -1,19 +1,43 @@
-import Link from "next/link";
+import Image from "next/image";
+import { FiGithub } from "react-icons/fi";
+import { LuExternalLink } from "react-icons/lu";
 import type { Project } from "@/types";
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className="block rounded-2xl border border-border bg-card p-6 shadow-sm transition-shadow hover:shadow-md"
-    >
-      <h3 className="text-lg font-semibold text-foreground">{project.title}</h3>
-      <p className="mt-3 text-sm leading-6 text-muted-foreground">
-        {project.summary}
-      </p>
-      <p className="mt-5 text-xs text-muted-foreground">
-        {project.stack.join(", ")}
-      </p>
-    </Link>
+    <section className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+      <Image
+        src={project.image}
+        alt={project.title}
+        fill
+        sizes="(min-width: 640px) 450px, 90vw"
+        className="object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+
+      <div className="invisible absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/40 to-transparent p-6 text-left text-white opacity-0 transition-all duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 [@media(hover:none)]:visible [@media(hover:none)]:opacity-100">
+        <h3 className="text-xl font-semibold">{project.title}</h3>
+        <p className="mt-2 text-sm leading-6 text-white/85">{project.summary}</p>
+        <div className="mt-4 flex items-center gap-3">
+          <a
+            href={project.github}
+            aria-label={`${project.title} source code`}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full bg-white/15 p-2 transition-colors hover:bg-white/30"
+          >
+            <FiGithub className="size-5" />
+          </a>
+          <a
+            href={project.website}
+            aria-label={`${project.title} live site`}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full bg-white/15 p-2 transition-colors hover:bg-white/30"
+          >
+            <LuExternalLink className="size-5" />
+          </a>
+        </div>
+      </div>
+    </section>
   );
 }

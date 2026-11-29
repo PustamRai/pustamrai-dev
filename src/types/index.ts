@@ -10,8 +10,9 @@ export type SocialLinks = {
 }
 
 export type Project = {
-  slug: string
-  title: string
-  summary: string
-  stack: string[]
-}
+  title: string;
+  summary: string;
+  image: string;
+  github: string;
+  website: string;
+};
