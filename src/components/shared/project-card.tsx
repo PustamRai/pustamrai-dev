@@ -1,6 +1,11 @@
 import Image from "next/image";
 import { FiGithub } from "react-icons/fi";
 import { LuExternalLink } from "react-icons/lu";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type { Project } from "@/types";
 
 export function ProjectCard({ project }: { project: Project }) {
@@ -18,24 +23,39 @@ export function ProjectCard({ project }: { project: Project }) {
         <h3 className="text-xl font-semibold">{project.title}</h3>
         <p className="mt-2 text-sm leading-6 text-white/85">{project.summary}</p>
         <div className="mt-4 flex items-center gap-3">
-          <a
-            href={project.github}
-            aria-label={`${project.title} source code`}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full bg-white/15 p-2 transition-colors hover:bg-white/30"
-          >
-            <FiGithub className="size-5" />
-          </a>
-          <a
-            href={project.website}
-            aria-label={`${project.title} live site`}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full bg-white/15 p-2 transition-colors hover:bg-white/30"
-          >
-            <LuExternalLink className="size-5" />
-          </a>
+          <Tooltip>
+                              <TooltipTrigger
+                                render={
+                                  <a
+                                    href={project.github}
+                                    aria-label={`${project.title} source code`}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="rounded-full bg-white/15 p-2 transition-colors hover:bg-white/30"
+                                  />
+                                }
+                              >
+                                <FiGithub className="size-5" />
+                              </TooltipTrigger>
+                              <TooltipContent>GitHub</TooltipContent>
+                            </Tooltip>
+
+                            <Tooltip>
+                              <TooltipTrigger
+                                render={
+                                  <a
+                                    href={project.website}
+                                    aria-label={`${project.title} live site`}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="rounded-full bg-white/15 p-2 transition-colors hover:bg-white/30"
+                                  />
+                                }
+                              >
+                                <LuExternalLink className="size-5" />
+                              </TooltipTrigger>
+                              <TooltipContent>Live site</TooltipContent>
+          </Tooltip>
         </div>
       </div>
     </section>
