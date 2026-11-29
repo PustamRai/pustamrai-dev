@@ -10,7 +10,7 @@ import type { Project } from "@/types";
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <section className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+    <section className="group relative aspect-16/10 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
       <Image
         src={project.image}
         alt={project.title}
@@ -19,7 +19,7 @@ export function ProjectCard({ project }: { project: Project }) {
         className="object-fit transition-transform duration-500 group-hover:scale-105"
       />
 
-      <div className="invisible absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/40 to-transparent p-6 text-left text-white opacity-0 transition-all duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 [@media(hover:none)]:visible [@media(hover:none)]:opacity-100">
+      <div className="invisible absolute inset-0 flex flex-col justify-end bg-linear-to-t from-black/85 via-black/40 to-transparent p-6 text-left text-white opacity-0 transition-all duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 [@media(hover:none)]:visible [@media(hover:none)]:opacity-100">
         <h3 className="text-xl font-semibold">{project.title}</h3>
         <p className="mt-2 text-sm leading-6 text-white/85">{project.summary}</p>
         <div className="mt-4 flex items-center gap-3">
