@@ -1,13 +1,8 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
+import { navLinks } from "@/data/nav-links";
 
 
-const links = [
-  { label: "About", href: "/about" },
-  { label: "Skills", href: "/#skills" },
-  { label: "Projects", href: "/projects" },
-  { label: "Contact", href: "/#contact" },
-];
 
 async function getCurrentYear() {
   "use cache"
@@ -28,7 +23,7 @@ export async function Footer() {
           aria-label="Footer navigation"
           className="flex flex-wrap gap-4 text-sm text-muted-foreground"
         >
-          {links.map((link) => (
+          {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}

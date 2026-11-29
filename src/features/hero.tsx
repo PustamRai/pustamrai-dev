@@ -36,12 +36,6 @@ export function Hero() {
             <a href="#projects" className={buttonVariants()}>
               View projects
             </a>
-            <a
-              href="#contact"
-              className={buttonVariants({ variant: "outline" })}
-            >
-              Get in touch
-            </a>
           </div>
           <SocialLinks className="mt-8 flex items-center justify-center gap-4" />
         </div>
