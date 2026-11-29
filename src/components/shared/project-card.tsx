@@ -16,7 +16,7 @@ export function ProjectCard({ project }: { project: Project }) {
         alt={project.title}
         fill
         sizes="(min-width: 640px) 450px, 90vw"
-        className="object-cover transition-transform duration-500 group-hover:scale-105"
+        className="object-fit transition-transform duration-500 group-hover:scale-105"
       />
 
       <div className="invisible absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/40 to-transparent p-6 text-left text-white opacity-0 transition-all duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 [@media(hover:none)]:visible [@media(hover:none)]:opacity-100">
