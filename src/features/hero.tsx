@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { buttonVariants } from "@/components/ui/button";
 import { SocialLinks } from "@/components/shared/social-links";
 
@@ -8,8 +9,16 @@ export function Hero() {
       className="mx-auto max-w-300 px-5 py-16 text-center sm:px-8 sm:py-24"
     >
       <div className="flex flex-col items-center gap-8">
-        <div className="grid size-24 shrink-0 place-items-center rounded-full bg-card text-2xl font-semibold text-foreground ring-8 ring-accent/60 sm:size-32 sm:text-3xl">
-          PR
+        <div className="relative size-24 shrink-0 overflow-hidden rounded-full bg-card ring-8 ring-accent/60 sm:size-32">
+          <Image
+            src="/pustamrai.jpg"
+            alt="Pustam Rai"
+            fill
+            sizes="(min-width: 640px) 128px, 96px"
+            quality={90}
+            priority
+            className="object-cover object-top"
+            />
         </div>
 
         <div className="mx-auto max-w-180">
