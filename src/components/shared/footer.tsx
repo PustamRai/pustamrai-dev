@@ -14,7 +14,7 @@ export async function Footer() {
 
   return (
     <footer className="border-t border-border">
-          <div className="mx-auto max-w-[1200px] px-5 py-10 sm:px-8 sm:py-12">
+          <div className="mx-auto max-w-300 px-5 py-10 sm:px-8 sm:py-12">
             <div className="grid gap-8 sm:gap-10 md:grid-cols-[1fr_auto]">
               <div className="min-w-0">
                 <h2 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
