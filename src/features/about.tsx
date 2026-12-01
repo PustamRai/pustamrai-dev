@@ -12,15 +12,14 @@ export function About() {
 
         <div className="mx-auto max-w-180 space-y-5 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
           <p className="text-foreground">
-            I&apos;m Pustam, a frontend-focused full stack developer based in
-            Sindhuli, Nepal. I care most about the interface people actually
-            touch — responsive layouts, clear typography, and details that make
-            a product feel considered.
+            I&apos;m a full stack developer who builds complete web products, from the
+            interface people touch to the API and data model behind it.
           </p>
           <p>
-            I also work across the stack. Node.js, Express and MongoDB let me
-            take an idea from interface to API and data model without handing it
-            off, which keeps the whole experience coherent.
+            On the front end, I care about responsive layouts, clear typography, and
+            details that make a product feel considered. On the back end, I work with
+            Node.js, Express, and MongoDB. Owning both sides keeps the whole experience
+            coherent.
           </p>
         </div>
       </div>
