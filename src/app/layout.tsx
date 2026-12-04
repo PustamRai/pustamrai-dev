@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pustam Rai - Fullstack Developer",
+  title: "Pustam Rai - Full Stack Developer",
   description: "Portfolio of Pustam Rai, a full stack developer. I build fast, accessible web apps with React, Next.js, TypeScript and the MERN stack.",
 };
 

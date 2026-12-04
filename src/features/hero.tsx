@@ -11,7 +11,7 @@ export function Hero() {
       <div className="flex flex-col items-center gap-8">
         <div className="relative size-24 shrink-0 overflow-hidden rounded-full bg-card ring-8 ring-accent/60 sm:size-32">
           <Image
-            src="/pustamrai.jpg"
+            src="/pustam-professional.jpg"
             alt="Pustam Rai"
             fill
             sizes="(min-width: 640px) 128px, 96px"
