@@ -4,10 +4,10 @@ export type SkillGroup = {
 };
 
 export type SocialLinks = {
-  label: string
-  href: string
-  icon: "github" | "linkedin" | "x"
-}
+  label: string;
+  href: string;
+  icon: "github" | "linkedin" | "x";
+};
 
 export type Project = {
   title: string;

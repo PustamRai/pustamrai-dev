@@ -10,7 +10,7 @@ import {
 const icons = {
   github: FiGithub,
   linkedin: FiLinkedin,
-  x: FaXTwitter
+  x: FaXTwitter,
 };
 
 export function SocialLinks({ className = "" }: { className?: string }) {

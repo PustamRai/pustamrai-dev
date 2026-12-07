@@ -2,12 +2,12 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
-      title: "Dokan",
-      summary: "A full-stack e-commerce application built with the MERN stack.",
-      image: "/projects/dokan.png",
-      github: "https://github.com/PustamRai/dokan",
-      website: "https://dokan-liart.vercel.app",
-    },
+    title: "Dokan",
+    summary: "A full-stack e-commerce application built with the MERN stack.",
+    image: "/projects/dokan.png",
+    github: "https://github.com/PustamRai/dokan",
+    website: "https://dokan-liart.vercel.app",
+  },
   {
     title: "eBook",
     summary:

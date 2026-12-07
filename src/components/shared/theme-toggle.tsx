@@ -20,7 +20,9 @@ export function ThemeToggle() {
             variant="ghost"
             size="icon"
             aria-label="Toggle color theme"
-            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+            onClick={() =>
+              setTheme(resolvedTheme === "dark" ? "light" : "dark")
+            }
           />
         }
       >

@@ -18,7 +18,7 @@ export function Hero() {
             quality={90}
             priority
             className="object-cover object-top"
-            />
+          />
         </div>
 
         <div className="mx-auto max-w-180">

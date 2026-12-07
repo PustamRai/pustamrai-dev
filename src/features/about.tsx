@@ -1,4 +1,3 @@
-
 export function About() {
   return (
     <section
@@ -12,14 +11,14 @@ export function About() {
 
         <div className="mx-auto max-w-180 space-y-5 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
           <p className="text-foreground">
-            I&apos;m a full stack developer who builds complete web products, from the
-            interface people touch to the API and data model behind it.
+            I&apos;m a full stack developer who builds complete web products,
+            from the interface people touch to the API and data model behind it.
           </p>
           <p>
-            On the front end, I care about responsive layouts, clear typography, and
-            details that make a product feel considered. On the back end, I work with
-            Node.js, Express, and MongoDB. Owning both sides keeps the whole experience
-            coherent.
+            On the front end, I care about responsive layouts, clear typography,
+            and details that make a product feel considered. On the back end, I
+            work with Node.js, Express, and MongoDB. Owning both sides keeps the
+            whole experience coherent.
           </p>
         </div>
       </div>

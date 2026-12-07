@@ -8,7 +8,8 @@ export function MouseGlow() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches)
+      return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let frame = 0;
@@ -32,7 +33,10 @@ export function MouseGlow() {
       el.style.mixBlendMode = dark ? "screen" : "multiply";
       el.style.opacity = "1";
 
-      frame = Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5 ? requestAnimationFrame(tick) : 0;
+      frame =
+        Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5
+          ? requestAnimationFrame(tick)
+          : 0;
     };
 
     const onMove = (event: PointerEvent) => {
