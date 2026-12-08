@@ -27,8 +27,8 @@ export function MouseGlow() {
 
       const dark = document.documentElement.classList.contains("dark");
       const color = dark
-        ? "rgba(147, 197, 253, 0.1)"
-        : "rgba(25, 45, 80, 0.18)";
+        ? "rgba(147, 197, 253, 0.06)"
+        : "rgba(25, 45, 80, 0.1)";
       el.style.background = `radial-gradient(600px circle at ${x}px ${y}px, ${color}, transparent 70%)`;
       el.style.mixBlendMode = dark ? "screen" : "multiply";
       el.style.opacity = "1";
