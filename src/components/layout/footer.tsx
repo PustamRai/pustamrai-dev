@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { navLinks } from "@/data/nav-links";
-import { SocialLinks } from "./social-links";
+import { SocialLinks } from "@/components/shared/social-links";
 
 async function getCurrentYear() {
   "use cache";
