@@ -41,7 +41,7 @@ pnpm lint    # lint the codebase
 ```text
 src/
 ├── app/          # routes, layout, global styles
-├── components/   # shared UI and shadcn components
+├── components/   # layout, shared and shadcn ui components
 ├── data/         # static portfolio content
 ├── features/     # homepage sections
 └── types/        # shared TypeScript types
