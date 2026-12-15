@@ -19,10 +19,11 @@ export function MobileMenu() {
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="relative md:hidden">
       <Button
         variant="ghost"
         size="icon"
+        className="rounded-full"
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         aria-controls="mobile-menu"
@@ -35,14 +36,14 @@ export function MobileMenu() {
         <nav
           id="mobile-menu"
           aria-label="Mobile navigation"
-          className="absolute right-5 top-full z-50 mt-2 w-[min(240px,calc(100vw-40px))] rounded-lg border border-border bg-popover p-2 shadow-lg"
+          className="absolute top-[calc(100%+12px)] right-0 z-50 w-56 rounded-2xl border border-border bg-popover/95 p-2 shadow-xl backdrop-blur-md"
         >
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="block rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="block rounded-xl px-4 py-2.5 font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase transition-colors hover:bg-foreground hover:text-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             >
               {link.label}
             </Link>
