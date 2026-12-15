@@ -1,35 +1,47 @@
 import { skills } from "@/data/skills";
+import { Reveal } from "@/components/motion/reveal";
+import { SpotlightCard } from "@/components/motion/spotlight-card";
+import { SectionHeading } from "@/components/shared/section-heading";
 
 export function TechStack() {
   return (
-    <section
-      id="skills"
-      className="mx-auto max-w-300 px-5 py-16 text-center sm:px-8 sm:py-24"
-    >
-      <div className="flex flex-col items-center gap-8">
-        <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-          Tech stack
-        </h2>
+    <section id="skills" className="mx-auto max-w-300 px-5 py-16 sm:px-8 sm:py-24">
+      <Reveal>
+        <SectionHeading index="02" label="Skills" />
+        <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
+          <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Tech stack
+          </h2>
+          <p className="font-mono text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
+            {skills.map((group) => `${group.category} ${group.items.length}`).join(" · ")}
+          </p>
+        </div>
+      </Reveal>
 
-        <div className="mx-auto grid w-full max-w-180 gap-8 sm:grid-cols-2">
-          {skills.map((group) => (
-            <div key={group.category}>
-              <h3 className="text-sm font-medium text-foreground">
-                {group.category}
-              </h3>
-              <ul className="mt-4 flex flex-wrap justify-center gap-2">
+      <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        {skills.map((group, groupIndex) => (
+          <Reveal key={group.category} delay={groupIndex * 100} className="h-full">
+            <SpotlightCard className="h-full rounded-2xl border border-border bg-card/60 p-6 sm:p-8">
+              <div className="flex items-center justify-between gap-4">
+                <h3 className="font-mono text-xs tracking-[0.22em] text-foreground uppercase">
+                  {group.category}
+                </h3>
+                <span className="font-mono text-xs text-muted-foreground">
+                  {String(group.items.length).padStart(2, "0")}
+                </span>
+              </div>
+              <ul className="mt-6 grid grid-cols-2 gap-2.5 min-[480px]:grid-cols-3">
                 {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-lg border border-border bg-card px-3 py-1.5 text-sm text-muted-foreground"
-                  >
-                    {item}
+                  <li key={item}>
+                    <SpotlightCard className="h-full rounded-xl border border-border bg-background px-3.5 py-3 text-sm text-foreground/90 transition hover:-translate-y-0.5 hover:border-foreground/30">
+                      {item}
+                    </SpotlightCard>
                   </li>
                 ))}
               </ul>
-            </div>
-          ))}
-        </div>
+            </SpotlightCard>
+          </Reveal>
+        ))}
       </div>
     </section>
   );
