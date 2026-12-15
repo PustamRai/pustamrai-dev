@@ -1,55 +1,170 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import Image from "next/image";
+import {
+  FolderOpen,
+  Home,
+  Layers,
+  Menu,
+  User,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { navLinks } from "@/data/nav-links";
+import { SocialLinks } from "@/components/shared/social-links";
+import { cn } from "@/lib/utils";
+
+const iconByHref: Record<string, LucideIcon> = {
+  "/#about": User,
+  "/#skills": Layers,
+  "/#projects": FolderOpen,
+};
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
+  const [year, setYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setYear(new Date().getFullYear()));
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  const close = useCallback((returnFocus = false) => {
+    setOpen(false);
+    if (returnFocus) {
+      document.getElementById("mobile-menu-trigger")?.focus();
+    }
+  }, []);
 
   useEffect(() => {
     if (!open) return;
+
+    const root = document.documentElement;
+    root.dataset.mobileMenu = "open";
+    document.body.style.overflow = "hidden";
+
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") close(true);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+
+    const focusId = requestAnimationFrame(() => {
+      document.getElementById("mobile-menu-close")?.focus();
+    });
+
+    return () => {
+      delete root.dataset.mobileMenu;
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      cancelAnimationFrame(focusId);
+    };
+  }, [open, close]);
 
   return (
-    <div className="relative md:hidden">
+    <div className="md:hidden">
       <Button
+        id="mobile-menu-trigger"
         variant="ghost"
         size="icon"
         className="rounded-full"
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        onClick={() => setOpen(!open)}
+        onClick={() => (open ? close(true) : setOpen(true))}
       >
         {open ? <X /> : <Menu />}
       </Button>
 
-      {open && (
-        <nav
-          id="mobile-menu"
-          aria-label="Mobile navigation"
-          className="absolute top-[calc(100%+12px)] right-0 z-50 w-56 rounded-2xl border border-border bg-popover/95 p-2 shadow-xl backdrop-blur-md"
-        >
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="block rounded-xl px-4 py-2.5 font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase transition-colors hover:bg-foreground hover:text-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-            >
-              {link.label}
-            </Link>
-          ))}
+      <div
+        aria-hidden
+        onClick={() => close(true)}
+        className={cn(
+          "fixed inset-0 z-[70] bg-black/50 backdrop-blur-[2px] transition-opacity duration-500",
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        )}
+      />
+
+      <aside
+        id="mobile-menu"
+        aria-label="Mobile navigation"
+        aria-hidden={!open}
+        inert={!open}
+        className={cn(
+          "fixed inset-y-0 right-0 z-[80] flex h-dvh w-[280px] max-w-[85vw] flex-col border-l border-border bg-popover shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          open ? "translate-x-0" : "pointer-events-none translate-x-full"
+        )}
+      >
+        <div className="flex items-center gap-3.5 px-6 pt-[max(1.5rem,env(safe-area-inset-top))]">
+          <div className="relative size-11 shrink-0 overflow-hidden rounded-full ring-1 ring-border">
+            <Image
+              src="/pustam-professional.jpg"
+              alt="Pustam Rai"
+              fill
+              sizes="44px"
+              className="object-cover object-top grayscale"
+            />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-base leading-tight font-medium text-foreground">
+              Pustam Rai
+            </p>
+            <p className="mt-1 font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase">
+              Full-Stack Developer
+            </p>
+          </div>
+          <Button
+            id="mobile-menu-close"
+            variant="ghost"
+            size="icon"
+            className="rounded-full"
+            aria-label="Close menu"
+            onClick={() => close(true)}
+          >
+            <X />
+          </Button>
+        </div>
+
+        <nav aria-label="Mobile navigation" className="mt-8 flex flex-col gap-1 px-3">
+          {[
+            { label: "Home", href: "/#top", icon: Home },
+            ...navLinks.map((link) => ({
+              label: link.label,
+              href: link.href,
+              icon: iconByHref[link.href] ?? FolderOpen,
+            })),
+          ].map((item, index) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                style={{ animationDelay: open ? `${index * 60}ms` : undefined }}
+                className={cn(
+                  "flex items-center gap-3.5 rounded-xl px-4 py-3.5 text-[15px] font-medium text-foreground/90 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                  open && "animate-in fade-in-0 slide-in-from-right-3 duration-300"
+                )}
+              >
+                <Icon className="size-5 text-muted-foreground" />
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
-      )}
+
+        <div className="mt-auto px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+          <p className="font-mono text-[11px] tracking-[0.22em] text-muted-foreground uppercase">
+            Connect
+          </p>
+          <SocialLinks className="mt-4 flex gap-2.5 [&>a]:grid [&>a]:size-10 [&>a]:place-items-center [&>a]:rounded-full [&>a]:border [&>a]:border-border [&>a]:bg-card/60 [&>a]:text-muted-foreground [&>a]:transition-colors [&>a]:hover:bg-foreground [&>a]:hover:text-background" />
+          <p className="mt-6 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+            © {year ?? ""} Pustam Rai
+          </p>
+        </div>
+      </aside>
     </div>
   );
 }
