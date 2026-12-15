@@ -13,6 +13,7 @@ export type Project = {
   title: string;
   summary: string;
   image: string;
+  stack: string[];
   github: string;
   website: string;
 };
