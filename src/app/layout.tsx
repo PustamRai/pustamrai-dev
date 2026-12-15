@@ -34,9 +34,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeProvider>
           <TooltipProvider>
             <MouseGlow />
-            <Navbar />
-            {children}
-            <Footer />
+            <div className="app-shell flex h-dvh flex-col overflow-y-auto">
+              <Navbar />
+              {children}
+              <Footer />
+            </div>
           </TooltipProvider>
         </ThemeProvider>
       </body>

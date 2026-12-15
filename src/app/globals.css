@@ -150,14 +150,24 @@
     background: var(--foreground);
     color: var(--background);
   }
-  main {
+  .app-shell {
     transform-origin: right center;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    scrollbar-gutter: stable;
     transition:
       transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 500ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  html[data-mobile-menu="open"] main {
-    transform: translateX(max(-69.7vw, -230px)) scale(0.96);
+  html[data-mobile-menu="open"] .app-shell {
+    position: relative;
+    z-index: 65;
+    overflow: hidden;
+    transform: translateX(max(-85vw, -280px)) perspective(1000px)
+      rotateY(-20deg) scale(0.96);
+    border-radius: 40px;
+    background: var(--background);
     box-shadow: 24px 0 48px rgb(0 0 0 / 0.35);
   }
   @media (prefers-reduced-motion: reduce) {
@@ -167,11 +177,13 @@
     .animate-marquee {
       animation: none;
     }
-    main {
+    .app-shell {
       transition: none;
+      scroll-behavior: auto;
     }
-    html[data-mobile-menu="open"] main {
+    html[data-mobile-menu="open"] .app-shell {
       transform: none;
+      border-radius: 0;
       box-shadow: none;
     }
   }
