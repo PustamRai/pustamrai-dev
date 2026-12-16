@@ -16,6 +16,6 @@ export const skills: SkillGroup[] = [
   },
   {
     category: "Backend",
-    items: ["Node.js", "Express", "MongoDB"],
+    items: ["Node.js", "Express", "MongoDB", "PostgreSQL"],
   },
 ];

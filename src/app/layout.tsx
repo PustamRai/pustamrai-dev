@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 const siteUrl = "https://pustamrai.com.np";
 const siteTitle = "Pustam Rai - Full Stack Developer";
 const siteDescription =
-  "Portfolio of Pustam Rai, a full stack developer. I build fast, accessible web apps with React, Next.js, TypeScript and the MERN stack.";
+  "Portfolio of Pustam Rai, a full stack developer. I build fast, accessible web apps with React, Next.js, TypeScript, PostgreSQL and the MERN stack.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

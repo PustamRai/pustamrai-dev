@@ -16,6 +16,7 @@ export default function Home() {
           "Node.js",
           "Express",
           "MongoDB",
+          "PostgreSQL",
           "Tailwind CSS",
           "shadcn/ui",
         ]}

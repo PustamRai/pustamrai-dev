@@ -38,7 +38,7 @@ export function Hero() {
                 className="font-semibold text-foreground"
                 words={["React", "Next.js", "TypeScript"]}
               />{" "}
-              and back them with Node.js, Express and MongoDB — from interface
+              and back them with Node.js, Express, MongoDB and PostgreSQL — from interface
               to API.
             </p>
           </Reveal>
