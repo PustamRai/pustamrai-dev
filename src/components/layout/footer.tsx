@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { ArrowUp } from "lucide-react";
 import { navLinks } from "@/data/nav-links";
@@ -27,20 +26,20 @@ export async function Footer() {
               aria-label="Footer navigation"
               className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm text-muted-foreground sm:gap-x-6"
             >
-              <Link
-                href="/#top"
+              <a
+                href="#top"
                 className="transition-colors hover:text-foreground"
               >
                 Home
-              </Link>
+              </a>
               {navLinks.map((link) => (
-                <Link
+                <a
                   key={link.href}
                   href={link.href}
                   className="transition-colors hover:text-foreground"
                 >
                   {link.label}
-                </Link>
+                </a>
               ))}
             </nav>
           </div>
