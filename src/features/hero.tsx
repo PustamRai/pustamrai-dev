@@ -38,23 +38,23 @@ export function Hero() {
                 className="font-semibold text-foreground"
                 words={["React", "Next.js", "TypeScript"]}
               />{" "}
-              and back them with Node.js, Express and MongoDB — from interface
+              and back them with Node.js, Express, MongoDB and PostgreSQL — from interface
               to API.
             </p>
           </Reveal>
 
           <Reveal delay={240}>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <div className="mt-9 flex flex-wrap items-center gap-2.5 sm:gap-3">
               <MagneticButton
                 href="#projects"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/80 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none sm:h-12 sm:px-7 sm:text-sm"
               >
                 View projects
                 <ArrowDown className="size-4" />
               </MagneticButton>
               <MagneticButton
                 href="#about"
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-background/60 px-7 text-sm font-medium text-foreground backdrop-blur transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-background/60 px-4 text-[13px] font-medium whitespace-nowrap text-foreground backdrop-blur transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none sm:h-12 sm:px-7 sm:text-sm"
               >
                 More about me
                 <ArrowRight className="size-4" />

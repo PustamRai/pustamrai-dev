@@ -10,7 +10,6 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
@@ -98,7 +97,7 @@ export function MobileMenu() {
               aria-hidden
               onClick={() => close(true)}
               className={cn(
-                "fixed inset-0 z-[60] bg-black/40 backdrop-blur-[2px] transition-opacity duration-500",
+                "fixed inset-0 z-[60] bg-black/40 transition-opacity duration-500",
                 open ? "opacity-100" : "pointer-events-none opacity-0"
               )}
             />
@@ -145,7 +144,7 @@ export function MobileMenu() {
 
               <nav aria-label="Mobile navigation" className="mt-8 flex flex-col gap-1 px-3">
                 {[
-                  { label: "Home", href: "/#top", icon: Home },
+                  { label: "Home", href: "#top", icon: Home },
                   ...navLinks.map((link) => ({
                     label: link.label,
                     href: link.href,
@@ -154,7 +153,7 @@ export function MobileMenu() {
                 ].map((item, index) => {
                   const Icon = item.icon;
                   return (
-                    <Link
+                    <a
                       key={item.href}
                       href={item.href}
                       onClick={() => setOpen(false)}
@@ -166,7 +165,7 @@ export function MobileMenu() {
                     >
                       <Icon className="size-5 text-muted-foreground" />
                       {item.label}
-                    </Link>
+                    </a>
                   );
                 })}
               </nav>

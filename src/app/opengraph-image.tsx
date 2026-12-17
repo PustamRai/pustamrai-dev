@@ -82,8 +82,8 @@ export default function OpenGraphImage() {
               maxWidth: "820px",
             }}
           >
-            I build fast, accessible web apps with React, Next.js, TypeScript
-            and the MERN stack.
+            I build fast, accessible web apps with React, Next.js, TypeScript,
+            PostgreSQL and the MERN stack.
           </div>
         </div>
 

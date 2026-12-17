@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { skills } from "@/data/skills";
+import { socialLinks } from "@/data/social-links";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/layout/theme-provider";
@@ -20,7 +22,7 @@ const geistMono = Geist_Mono({
 const siteUrl = "https://pustamrai.com.np";
 const siteTitle = "Pustam Rai - Full Stack Developer";
 const siteDescription =
-  "Portfolio of Pustam Rai, a full stack developer. I build fast, accessible web apps with React, Next.js, TypeScript and the MERN stack.";
+  "Portfolio of Pustam Rai, a full stack developer. I build fast, accessible web apps with React, Next.js, TypeScript, PostgreSQL and the MERN stack.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -76,6 +78,34 @@ export const viewport: Viewport = {
   ],
 };
 
+const personId = `${siteUrl}/#person`;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: "Pustam Rai",
+      url: siteUrl,
+      image: `${siteUrl}/pustam-professional.jpg`,
+      jobTitle: "Full Stack Developer",
+      description: siteDescription,
+      knowsAbout: skills.flatMap((group) => group.items),
+      sameAs: socialLinks.map((link) => link.href),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "Pustam Rai",
+      description: siteDescription,
+      inLanguage: "en",
+      publisher: { "@id": personId },
+    },
+  ],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -84,13 +114,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         <ThemeProvider>
           <TooltipProvider>
             <MouseGlow />
-            <div className="app-shell flex h-dvh flex-col overflow-y-auto">
+            <div className="app-shell flex h-dvh flex-col overflow-hidden">
               <Navbar />
-              {children}
-              <Footer />
+              <div className="app-scroll min-h-0 flex-1 overflow-y-auto">
+                {children}
+                <Footer />
+              </div>
             </div>
           </TooltipProvider>
         </ThemeProvider>

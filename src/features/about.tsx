@@ -97,14 +97,22 @@ export function About() {
                   previewTag="Backend"
                 >
                   Express
-                </CursorCard>{" "}
-                and{" "}
+                </CursorCard>
+                ,{" "}
                 <CursorCard
                   previewTitle="MongoDB"
                   previewDescription="Document store for flexible product data models."
                   previewTag="Database"
                 >
                   MongoDB
+                </CursorCard>{" "}
+                and{" "}
+                <CursorCard
+                  previewTitle="PostgreSQL"
+                  previewDescription="Relational database for structured product data and querying."
+                  previewTag="Database"
+                >
+                  PostgreSQL
                 </CursorCard>
                 .
               </p>
