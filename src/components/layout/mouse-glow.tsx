@@ -20,6 +20,11 @@ export function MouseGlow() {
     let y = 0;
 
     const tick = () => {
+      if (document.documentElement.dataset.mobileMenu === "open") {
+        el.style.opacity = "0";
+        frame = 0;
+        return;
+      }
       const dx = targetX - x;
       const dy = targetY - y;
       x += dx * 0.12;
@@ -40,6 +45,7 @@ export function MouseGlow() {
     };
 
     const onMove = (event: PointerEvent) => {
+      if (document.documentElement.dataset.mobileMenu === "open") return;
       targetX = event.clientX;
       targetY = event.clientY;
       if (!started) {
